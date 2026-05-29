@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niwara Gym | V3 Fitness – Navi Peth</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --dark: #111111;
+    --card: #161616;
+    --border: #1e1e1e;
+    --accent: #e8ff00;
+    --accent2: #ff4d00;
+    --text: #f0f0f0;
+    --muted: #888;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; letter-spacing: 3px;
+    color: var(--accent); line-height: 1;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem; letter-spacing: 2px; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent); color: var(--black);
+    border: none; padding: 10px 24px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; transition: background .2s, transform .15s;
+  }
+  .nav-cta:hover { background: #fff; transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 100px 48px 60px;
+    position: relative; overflow: hidden;
+    background: var(--black);
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(232,255,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,255,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-accent-bar {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 5px; background: linear-gradient(180deg, var(--accent) 0%, var(--accent2) 100%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(232,255,0,0.12); border: 1px solid rgba(232,255,0,0.3);
+    color: var(--accent); font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase;
+    padding: 6px 16px; margin-bottom: 28px; width: fit-content;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 12vw, 11rem);
+    letter-spacing: 4px; line-height: 0.9;
+    position: relative; z-index: 1;
+  }
+  .hero-title .line2 { color: var(--accent); display: block; }
+  .hero-subtitle {
+    margin-top: 28px; max-width: 560px;
+    font-size: 1.1rem; color: var(--muted); line-height: 1.7;
+    font-weight: 300; position: relative; z-index: 1;
+  }
+  .hero-cta-row {
+    margin-top: 44px; display: flex; gap: 16px; flex-wrap: wrap;
+    position: relative; z-index: 1;
+  }
+  .btn-primary {
+    background: var(--accent); color: var(--black);
+    border: none; padding: 14px 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase;
+    cursor: pointer; transition: all .2s; text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent2); color: #fff; transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border); padding: 14px 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    cursor: pointer; transition: all .2s; text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-stats {
+    margin-top: 72px; display: flex; gap: 56px;
+    position: relative; z-index: 1;
+  }
+  .hero-stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem; color: var(--accent); letter-spacing: 2px; line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 0.75rem; color: var(--muted); letter-spacing: 2px;
+    text-transform: uppercase; margin-top: 4px;
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 96px 48px; }
+  .section-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    letter-spacing: 3px; line-height: 1; margin-bottom: 16px;
+  }
+  .section-sub {
+    color: var(--muted); font-size: 1rem; max-width: 540px;
+    line-height: 1.7; font-weight: 300;
+  }
+  .divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    margin: 20px 0 48px;
+  }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--dark); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center; margin-top: 0;
+  }
+  .about-visual {
+    position: relative; height: 420px;
+    background: var(--card); border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .about-visual-inner {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #111 0%, #1a1a0a 50%, #111 100%);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 8px;
+  }
+  .about-icon {
+    font-size: 6rem; opacity: 0.6; filter: grayscale(0.3);
+  }
+  .about-visual-tag {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem; letter-spacing: 4px; color: var(--accent);
+  }
+  .about-accent-corner {
+    position: absolute; top: 0; left: 0;
+    width: 60px; height: 60px;
+    border-top: 3px solid var(--accent); border-left: 3px solid var(--accent);
+  }
+  .about-accent-corner.br {
+    top: auto; left: auto; bottom: 0; right: 0;
+    border-top: none; border-left: none;
+    border-bottom: 3px solid var(--accent2); border-right: 3px solid var(--accent2);
+  }
+  .features-list { list-style: none; margin-top: 32px; }
+  .features-list li {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+    font-size: 0.95rem; color: var(--text);
+  }
+  .features-list li:last-child { border-bottom: none; }
+  .feat-icon {
+    width: 32px; height: 32px; background: rgba(232,255,0,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+    border: 1px solid rgba(232,255,0,0.2);
+  }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--black); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    margin-top: 0;
+  }
+  .service-card {
+    background: var(--card); padding: 40px 32px;
+    border: 1px solid var(--border); position: relative; overflow: hidden;
+    transition: transform .25s, border-color .25s;
+    cursor: default;
+  }
+  .service-card:hover { transform: translateY(-6px); border-color: var(--accent); }
+  .service-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0); transform-origin: left; transition: transform .3s;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem; color: rgba(232,255,0,0.08);
+    position: absolute; top: 16px; right: 24px; line-height: 1;
+  }
+  .service-emoji { font-size: 2.2rem; margin-bottom: 20px; display: block; }
+  .service-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 12px; color: var(--white);
+  }
+  .service-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+  /* ─── BOOKING ─── */
+  #booking { background: var(--dark); }
+  .booking-wrap {
+    display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; align-items: start;
+  }
+  .booking-form {
+    background: var(--card); border: 1px solid var(--border); padding: 48px 40px;
+    position: relative;
+  }
+  .booking-form::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .form-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; letter-spacing: 3px; margin-bottom: 32px; color: var(--white);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; background: var(--black); border: 1px solid var(--border);
+    color: var(--text); padding: 12px 16px; font-family: 'Barlow', sans-serif;
+    font-size: 0.95rem; outline: none; transition: border-color .2s;
+    appearance: none;
+  }
+  .form-group select { cursor: pointer; }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--accent); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit {
+    width: 100%; background: var(--accent); color: var(--black);
+    border: none; padding: 16px; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase;
+    cursor: pointer; transition: all .2s; margin-top: 8px;
+  }
+  .form-submit:hover { background: var(--accent2); color: #fff; }
+  .success-msg {
+    display: none; background: rgba(232,255,0,0.08);
+    border: 1px solid rgba(232,255,0,0.4); color: var(--accent);
+    padding: 16px; margin-top: 16px; text-align: center;
+    font-family: 'Barlow Condensed', sans-serif; letter-spacing: 1px;
+  }
+  .timing-card {
+    background: var(--card); border: 1px solid var(--border); padding: 32px;
+    margin-bottom: 24px;
+  }
+  .timing-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 20px;
+  }
+  .timing-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .timing-row:last-child { border-bottom: none; }
+  .timing-day { color: var(--muted); }
+  .timing-hrs { color: var(--white); font-weight: 600; }
+  .info-card {
+    background: rgba(232,255,0,0.04); border: 1px solid rgba(232,255,0,0.15);
+    padding: 24px; margin-top: 24px;
+  }
+  .info-card p {
+    font-size: 0.88rem; color: var(--muted); line-height: 1.8; margin-bottom: 12px;
+  }
+  .info-card p:last-child { margin-bottom: 0; }
+  .info-card strong { color: var(--accent); }
+
+  /* ─── FEEDBACK ─── */
+  #feedback { background: var(--black); }
+  .feedback-layout {
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 80px; align-items: start;
+  }
+  .review-form {
+    background: var(--card); border: 1px solid var(--border); padding: 48px 40px;
+    position: relative;
+  }
+  .review-form::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: linear-gradient(90deg, var(--accent2), var(--accent));
+  }
+  .star-row { display: flex; gap: 8px; margin-bottom: 20px; }
+  .star {
+    font-size: 1.8rem; cursor: pointer; transition: transform .15s;
+    filter: grayscale(1) opacity(0.4);
+  }
+  .star.active { filter: none; transform: scale(1.1); }
+  .star:hover { transform: scale(1.15); }
+  .testimonials { display: flex; flex-direction: column; gap: 20px; }
+  .testi-card {
+    background: var(--card); border: 1px solid var(--border); padding: 28px;
+    position: relative; overflow: hidden;
+  }
+  .testi-quote {
+    font-size: 3rem; color: rgba(232,255,0,0.15);
+    font-family: 'Bebas Neue', sans-serif; line-height: 1;
+    position: absolute; top: 10px; right: 20px;
+  }
+  .testi-text {
+    font-size: 0.9rem; color: var(--muted); line-height: 1.7;
+    margin-bottom: 16px; font-style: italic;
+  }
+  .testi-footer { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 40px; height: 40px; background: rgba(232,255,0,0.15);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; color: var(--accent); font-size: 1.1rem;
+  }
+  .testi-name { font-weight: 600; font-size: 0.9rem; }
+  .testi-stars { color: var(--accent); font-size: 0.8rem; }
+
+  /* ─── PLANS ─── */
+  #plans { background: var(--dark); }
+  .plans-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+  .plan-card {
+    background: var(--card); border: 1px solid var(--border); padding: 44px 32px;
+    position: relative; overflow: hidden; transition: transform .25s;
+  }
+  .plan-card:hover { transform: translateY(-6px); }
+  .plan-card.featured {
+    border-color: var(--accent); background: rgba(232,255,0,0.04);
+  }
+  .featured-badge {
+    position: absolute; top: 20px; right: -28px;
+    background: var(--accent); color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 5px 40px; transform: rotate(45deg); font-weight: 800;
+  }
+  .plan-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 16px;
+  }
+  .plan-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem; letter-spacing: 2px; line-height: 1;
+    color: var(--white);
+  }
+  .plan-price span { font-size: 1.2rem; color: var(--muted); vertical-align: top; margin-top: 8px; display: inline-block; }
+  .plan-period { font-size: 0.8rem; color: var(--muted); margin: 4px 0 28px; }
+  .plan-features { list-style: none; margin-bottom: 36px; }
+  .plan-features li {
+    padding: 9px 0; border-bottom: 1px solid var(--border);
+    font-size: 0.9rem; display: flex; align-items: center; gap: 10px;
+  }
+  .plan-features li:last-child { border-bottom: none; }
+  .plan-features li::before { content: '✓'; color: var(--accent); font-weight: 700; }
+  .plan-features li.no::before { content: '✗'; color: #444; }
+  .plan-features li.no { color: #444; }
+  .plan-btn {
+    width: 100%; padding: 13px; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; transition: all .2s; border: 1px solid var(--border);
+    background: transparent; color: var(--text);
+  }
+  .plan-card.featured .plan-btn {
+    background: var(--accent); color: var(--black); border-color: var(--accent);
+  }
+  .plan-btn:hover { background: var(--accent); color: var(--black); border-color: var(--accent); }
+
+  /* ─── LOCATION ─── */
+  #location { background: var(--black); }
+  .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .location-map {
+    height: 360px; background: var(--card); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 12px; position: relative; overflow: hidden;
+  }
+  .map-bg {
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 40px, rgba(232,255,0,0.03) 40px, rgba(232,255,0,0.03) 41px
+    ),
+    repeating-linear-gradient(
+      90deg, transparent, transparent 40px, rgba(232,255,0,0.03) 40px, rgba(232,255,0,0.03) 41px
+    );
+  }
+  .map-pin {
+    font-size: 3rem; position: relative; z-index: 1;
+    animation: bounce 1.8s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .map-label {
+    font-family: 'Barlow Condensed', sans-serif; letter-spacing: 3px;
+    font-size: 0.9rem; color: var(--accent); position: relative; z-index: 1;
+    text-transform: uppercase;
+  }
+  .contact-list { list-style: none; margin-top: 0; }
+  .contact-list li {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 20px 0; border-bottom: 1px solid var(--border);
+  }
+  .contact-list li:last-child { border-bottom: none; }
+  .contact-icon {
+    font-size: 1.4rem; width: 40px; flex-shrink: 0; text-align: center; margin-top: 2px;
+  }
+  .contact-lbl {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .contact-val { font-size: 0.95rem; color: var(--text); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark); border-top: 1px solid var(--border);
+    padding: 40px 48px; text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem; letter-spacing: 4px;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .footer-logo span { color: var(--white); }
+  .footer-tagline { color: var(--muted); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 24px; }
+  .footer-links { display: flex; gap: 32px; justify-content: center; list-style: none; flex-wrap: wrap; }
+  .footer-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.85rem;
+    font-family: 'Barlow Condensed', sans-serif; letter-spacing: 1px;
+    text-transform: uppercase; transition: color .2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+  .footer-copy {
+    margin-top: 24px; color: #333; font-size: 0.78rem; letter-spacing: 1px;
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 72px 24px; }
+    #hero { padding: 100px 24px 60px; }
+    .about-grid, .booking-wrap, .feedback-layout, .location-grid { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid, .plans-grid { grid-template-columns: 1fr; gap: 2px; }
+    .hero-stats { gap: 32px; flex-wrap: wrap; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-logo">NIWARA<span> GYM</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#plans">Plans</a></li>
+    <li><a href="#booking">Book</a></li>
+    <li><a href="#feedback">Reviews</a></li>
+    <li><a href="#location">Location</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-accent-bar"></div>
+  <div class="hero-badge">⚡ V3 Fitness — Navi Peth, Pune</div>
+  <h1 class="hero-title">
+    NIWARA<br>
+    <span class="line2">GYM</span>
+  </h1>
+  <p class="hero-subtitle">Your strongest self starts here. Professional trainers, premium equipment, and a community that pushes you beyond limits.</p>
+  <div class="hero-cta-row">
+    <a href="#booking" class="btn-primary">Book a Session</a>
+    <a href="#services" class="btn-outline">Explore Services</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-num">500+</div>
+      <div class="hero-stat-label">Active Members</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">10+</div>
+      <div class="hero-stat-label">Expert Trainers</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">5★</div>
+      <div class="hero-stat-label">Avg. Rating</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">6AM</div>
+      <div class="hero-stat-label">Opens Daily</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-accent-corner"></div>
+      <div class="about-accent-corner br"></div>
+      <div class="about-visual-inner">
+        <div class="about-icon">🏋️</div>
+        <div class="about-visual-tag">Niwara Gym — Est. 2018</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="section-tag">About Us</div>
+      <h2 class="section-title">BUILT FOR WINNERS</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Niwara Gym by V3 Fitness is Navi Peth's premier fitness destination. We combine professional coaching with state-of-the-art equipment and a motivating atmosphere that transforms ordinary workouts into extraordinary results.</p>
+      <ul class="features-list" style="margin-top:32px;">
+        <li><span class="feat-icon">🏆</span> Certified & experienced personal trainers</li>
+        <li><span class="feat-icon">💪</span> Modern strength & cardio equipment</li>
+        <li><span class="feat-icon">🧘</span> Dedicated yoga & stretching zone</li>
+        <li><span class="feat-icon">🚿</span> Clean locker rooms & shower facilities</li>
+        <li><span class="feat-icon">🥤</span> Nutrition & supplement guidance</li>
+        <li><span class="feat-icon">📊</span> Regular fitness assessments & progress tracking</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section id="services">
+  <div class="section-tag reveal">What We Offer</div>
+  <h2 class="section-title reveal">OUR SERVICES</h2>
+  <div class="divider reveal"></div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-num">01</span>
+      <span class="service-emoji">🏋️‍♂️</span>
+      <div class="service-name">Strength Training</div>
+      <p class="service-desc">Full-range free weights, barbells, dumbbells, and machines for every muscle group. Structured powerlifting programs available.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">02</span>
+      <span class="service-emoji">🚴</span>
+      <div class="service-name">Cardio Zone</div>
+      <p class="service-desc">Treadmills, stationary bikes, rowing machines, and ellipticals. Ideal for fat loss, endurance, and heart health.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">03</span>
+      <span class="service-emoji">🥊</span>
+      <div class="service-name">Kickboxing & Zumba</div>
+      <p class="service-desc">High-energy group classes that burn calories while boosting coordination and confidence. All fitness levels welcome.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">04</span>
+      <span class="service-emoji">🧘</span>
+      <div class="service-name">Yoga & Flexibility</div>
+      <p class="service-desc">Morning yoga sessions for mobility, mental clarity, and recovery. Suitable for beginners and advanced practitioners.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">05</span>
+      <span class="service-emoji">👤</span>
+      <div class="service-name">Personal Training</div>
+      <p class="service-desc">One-on-one sessions with a dedicated trainer who builds a custom plan around your specific goals and timeline.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">06</span>
+      <span class="service-emoji">🥗</span>
+      <div class="service-name">Diet Consultation</div>
+      <p class="service-desc">Expert nutritional guidance tailored to complement your training — whether you're cutting, bulking, or maintaining.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PLANS ─── -->
+<section id="plans">
+  <div class="section-tag reveal">Membership</div>
+  <h2 class="section-title reveal">CHOOSE YOUR PLAN</h2>
+  <div class="divider reveal"></div>
+  <div class="plans-grid">
+    <div class="plan-card reveal">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price"><span>₹</span>999</div>
+      <div class="plan-period">per month</div>
+      <ul class="plan-features">
+        <li>Gym Access (6 AM – 10 PM)</li>
+        <li>Cardio Zone Access</li>
+        <li>Locker Room</li>
+        <li class="no">Personal Trainer Sessions</li>
+        <li class="no">Group Classes</li>
+        <li class="no">Diet Consultation</li>
+      </ul>
+      <button class="plan-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Get Started</button>
+    </div>
+    <div class="plan-card featured reveal">
+      <div class="featured-badge">Popular</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-price"><span>₹</span>1,799</div>
+      <div class="plan-period">per month</div>
+      <ul class="plan-features">
+        <li>Full Gym Access</li>
+        <li>All Group Classes</li>
+        <li>4 PT Sessions / Month</li>
+        <li>Diet Consultation</li>
+        <li>Progress Tracking</li>
+        <li class="no">Unlimited PT Sessions</li>
+      </ul>
+      <button class="plan-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Get Started</button>
+    </div>
+    <div class="plan-card reveal">
+      <div class="plan-name">Elite</div>
+      <div class="plan-price"><span>₹</span>2,999</div>
+      <div class="plan-period">per month</div>
+      <ul class="plan-features">
+        <li>Unlimited Gym Access 24/7</li>
+        <li>All Group Classes</li>
+        <li>Unlimited PT Sessions</li>
+        <li>Monthly Diet Review</li>
+        <li>Body Composition Analysis</li>
+        <li>Priority Booking</li>
+      </ul>
+      <button class="plan-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Get Started</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BOOKING ─── -->
+<section id="booking">
+  <div class="booking-wrap">
+    <div>
+      <div class="section-tag reveal">Reserve Your Spot</div>
+      <h2 class="section-title reveal">BOOK A SESSION</h2>
+      <div class="divider reveal"></div>
+      <p class="section-sub reveal">Book a trial session, personal training slot, or group class. Our team will confirm your booking via call or WhatsApp.</p>
+      <div class="timing-card reveal" style="margin-top:40px;">
+        <div class="timing-title">📅 Gym Timings</div>
+        <div class="timing-row"><span class="timing-day">Monday – Friday</span><span class="timing-hrs">6:00 AM – 10:00 PM</span></div>
+        <div class="timing-row"><span class="timing-day">Saturday</span><span class="timing-hrs">6:00 AM – 8:00 PM</span></div>
+        <div class="timing-row"><span class="timing-day">Sunday</span><span class="timing-hrs">7:00 AM – 1:00 PM</span></div>
+      </div>
+      <div class="info-card reveal">
+        <p>📞 Call or WhatsApp: <strong>+91 98765 43210</strong></p>
+        <p>📍 Navi Peth, Pune – Maharashtra</p>
+        <p>✅ First session is a <strong>FREE trial</strong> for new members!</p>
+      </div>
+    </div>
+    <div class="booking-form reveal">
+      <div class="form-title">BOOKING FORM</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="bk-fname" placeholder="Rahul">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" id="bk-lname" placeholder="Sharma">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="bk-phone" placeholder="+91 9876543210">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="bk-email" placeholder="rahul@email.com">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Session Type</label>
+          <select id="bk-type">
+            <option value="">Select a session</option>
+            <option>Free Trial</option>
+            <option>Personal Training</option>
+            <option>Group Class – Cardio</option>
+            <option>Group Class – Yoga</option>
+            <option>Group Class – Kickboxing</option>
+            <option>Membership Enquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date" id="bk-date">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Preferred Time Slot</label>
+        <select id="bk-time">
+          <option value="">Select a time</option>
+          <option>6:00 AM – 7:00 AM</option>
+          <option>7:00 AM – 8:00 AM</option>
+          <option>8:00 AM – 9:00 AM</option>
+          <option>9:00 AM – 10:00 AM</option>
+          <option>5:00 PM – 6:00 PM</option>
+          <option>6:00 PM – 7:00 PM</option>
+          <option>7:00 PM – 8:00 PM</option>
+          <option>8:00 PM – 9:00 PM</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message (Optional)</label>
+        <textarea id="bk-msg" placeholder="Any special requirements or questions..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitBooking()">CONFIRM BOOKING →</button>
+      <div class="success-msg" id="bk-success">✅ Booking received! We'll confirm via WhatsApp shortly.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEEDBACK ─── -->
+<section id="feedback">
+  <div class="feedback-layout">
+    <div class="review-form reveal">
+      <div class="form-title">LEAVE A REVIEW</div>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="rv-name" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Rating</label>
+        <div class="star-row" id="stars">
+          <span class="star" onclick="setRating(1)" data-val="1">⭐</span>
+          <span class="star" onclick="setRating(2)" data-val="2">⭐</span>
+          <span class="star" onclick="setRating(3)" data-val="3">⭐</span>
+          <span class="star" onclick="setRating(4)" data-val="4">⭐</span>
+          <span class="star" onclick="setRating(5)" data-val="5">⭐</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Your Experience</label>
+        <select id="rv-category">
+          <option value="">What are you reviewing?</option>
+          <option>Overall Gym Experience</option>
+          <option>Personal Training</option>
+          <option>Group Classes</option>
+          <option>Equipment & Facilities</option>
+          <option>Staff & Trainers</option>
+          <option>Cleanliness</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Your Feedback</label>
+        <textarea id="rv-msg" placeholder="Tell us about your experience at Niwara Gym..." style="min-height:120px;"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitReview()">SUBMIT FEEDBACK →</button>
+      <div class="success-msg" id="rv-success">🙏 Thank you for your feedback! It means the world to us.</div>
+    </div>
+    <div>
+      <div class="section-tag reveal">Member Reviews</div>
+      <h2 class="section-title reveal">WHAT MEMBERS SAY</h2>
+      <div class="divider reveal"></div>
+      <div class="testimonials" id="testimonials-list">
+        <div class="testi-card reveal">
+          <div class="testi-quote">"</div>
+          <p class="testi-text">Best gym in Navi Peth! The trainers are extremely dedicated and the equipment is top-notch. Lost 8 kgs in just 3 months!</p>
+          <div class="testi-footer">
+            <div class="testi-avatar">P</div>
+            <div>
+              <div class="testi-name">Priya Deshmukh</div>
+              <div class="testi-stars">⭐⭐⭐⭐⭐ Member since 2022</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="testi-quote">"</div>
+          <p class="testi-text">Great atmosphere, very clean, and the personal trainer really understood my goals. Highly recommend the Pro plan!</p>
+          <div class="testi-footer">
+            <div class="testi-avatar">A</div>
+            <div>
+              <div class="testi-name">Aamir Shaikh</div>
+              <div class="testi-stars">⭐⭐⭐⭐⭐ Member since 2023</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="testi-quote">"</div>
+          <p class="testi-text">The Zumba classes are so much fun. It doesn't even feel like a workout. Staff is always friendly and helpful.</p>
+          <div class="testi-footer">
+            <div class="testi-avatar">S</div>
+            <div>
+              <div class="testi-name">Snehal Pawar</div>
+              <div class="testi-stars">⭐⭐⭐⭐⭐ Member since 2021</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LOCATION ─── -->
+<section id="location">
+  <div class="section-tag reveal">Find Us</div>
+  <h2 class="section-title reveal">OUR LOCATION</h2>
+  <div class="divider reveal"></div>
+  <div class="location-grid">
+    <div class="location-map reveal">
+      <div class="map-bg"></div>
+      <div class="map-pin">📍</div>
+      <div class="map-label">Niwara Gym – Navi Peth, Pune</div>
+    </div>
+    <div class="reveal">
+      <ul class="contact-list">
+        <li>
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-lbl">Address</div>
+            <div class="contact-val">Navi Peth, Pune – 411030<br>Maharashtra, India</div>
+          </div>
+        </li>
+        <li>
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-lbl">Phone / WhatsApp</div>
+            <div class="contact-val">+91 98765 43210</div>
+          </div>
+        </li>
+        <li>
+          <div class="contact-icon">📧</div>
+          <div>
+            <div class="contact-lbl">Email</div>
+            <div class="contact-val">info@niwarabyv3fitness.com</div>
+          </div>
+        </li>
+        <li>
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-lbl">Working Hours</div>
+            <div class="contact-val">Mon–Fri: 6 AM – 10 PM<br>Sat: 6 AM – 8 PM | Sun: 7 AM – 1 PM</div>
+          </div>
+        </li>
+        <li>
+          <div class="contact-icon">🏢</div>
+          <div>
+            <div class="contact-lbl">Brand</div>
+            <div class="contact-val">Niwara Gym by V3 Fitness</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-logo">NIWARA<span> GYM</span></div>
+  <div class="footer-tagline">by V3 Fitness — Navi Peth, Pune</div>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#plans">Plans</a></li>
+    <li><a href="#booking">Book Session</a></li>
+    <li><a href="#feedback">Reviews</a></li>
+    <li><a href="#location">Location</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 Niwara Gym by V3 Fitness. All rights reserved. | Navi Peth, Pune</div>
+</footer>
+
+<script>
+  // Scroll Reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+
+  // Star Rating
+  let selectedRating = 0;
+  function setRating(val) {
+    selectedRating = val;
+    document.querySelectorAll('.star').forEach((s, i) => {
+      s.classList.toggle('active', i < val);
+    });
+  }
+
+  // Booking Submit
+  function submitBooking() {
+    const fname = document.getElementById('bk-fname').value.trim();
+    const phone = document.getElementById('bk-phone').value.trim();
+    const type = document.getElementById('bk-type').value;
+    if (!fname || !phone || !type) {
+      alert('Please fill in your name, phone, and session type.');
+      return;
+    }
+    document.getElementById('bk-success').style.display = 'block';
+    setTimeout(() => document.getElementById('bk-success').style.display = 'none', 5000);
+    ['bk-fname','bk-lname','bk-phone','bk-email','bk-msg'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('bk-type').value = '';
+    document.getElementById('bk-date').value = '';
+    document.getElementById('bk-time').value = '';
+  }
+
+  // Review Submit
+  function submitReview() {
+    const name = document.getElementById('rv-name').value.trim();
+    const msg = document.getElementById('rv-msg').value.trim();
+    if (!name || !msg || selectedRating === 0) {
+      alert('Please provide your name, a rating, and feedback.');
+      return;
+    }
+    const stars = '⭐'.repeat(selectedRating);
+    const card = document.createElement('div');
+    card.className = 'testi-card reveal visible';
+    card.innerHTML = `
+      <div class="testi-quote">"</div>
+      <p class="testi-text">${msg}</p>
+      <div class="testi-footer">
+        <div class="testi-avatar">${name[0].toUpperCase()}</div>
+        <div>
+          <div class="testi-name">${name}</div>
+          <div class="testi-stars">${stars} Just now</div>
+        </div>
+      </div>`;
+    document.getElementById('testimonials-list').prepend(card);
+    document.getElementById('rv-success').style.display = 'block';
+    setTimeout(() => document.getElementById('rv-success').style.display = 'none', 5000);
+    document.getElementById('rv-name').value = '';
+    document.getElementById('rv-msg').value = '';
+    document.getElementById('rv-category').value = '';
+    setRating(0);
+    selectedRating = 0;
+  }
+</script>
+</body>
+</html>
